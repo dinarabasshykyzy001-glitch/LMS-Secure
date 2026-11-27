@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ t('login.title') }} — LMS Secure{% endblock %}
+{% block body %}
+<div class="split">
+  <div>
+    <h1>{{ t('login.title') }}</h1>
+    <p class="note">{{ t('login.lead') }}</p>
+  </div>
+  <div class="cols2">
+    <form method="post" action="/login" autocomplete="off">
+      {% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label>{{ t('login.user') }}</label><input name="username" required autocomplete="username">
+      <label>{{ t('login.pass') }}</label><input name="password" type="password" required autocomplete="current-password">
+      {% if DEMO %}
+      <h2 style="margin-top:26px">{{ t('sim.title') }}</h2>
+      <label>{{ t('sim.ip') }}</label>
+      <select name="sim_ip">{% for v, l in ctx.ips %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select>
+      <label>{{ t('sim.dev') }}</label>
+      <select name="sim_device">{% for v, l in ctx.devices %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select>
+      <label>{{ t('sim.hour') }}</label>
+      <select name="sim_hour"><option value="">{{ t('sim.now') }}</option>
+        {% for h in range(24) %}<option value="{{ h }}">{{ '%02d' % h }}:00</option>{% endfor %}</select>
+      {% endif %}
+      <p style="margin-top:22px"><button>{{ t('login.btn') }}</button></p>
+    </form>
+    {% if DEMO and accounts %}
+    <div>
+      <div class="demo">
+        <h3>{{ t('demo') }}</h3>
+        <p style="margin:0 0 10px">{{ t('demo.accounts') }} <span class="mono">Demo#2026</span>. {{ t('demo.code_note') }}</p>
+        <table>
+          <tr><th>{{ t('soc.col.login') }}</th><th>{{ t('soc.col.role') }}</th></tr>
+          {% for a in accounts %}<tr><td class="mono">{{ a.u }}</td><td>{{ t('role.' ~ a.role) }}</td></tr>{% endfor %}
+        </table>
+        <h3 style="margin-top:16px">{{ t('demo.scen') }}</h3>
+        <ol>{% for i in range(1, 6) %}<li>{{ t('demo.s' ~ i) }}</li>{% endfor %}</ol>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

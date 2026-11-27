@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ lang() }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}LMS Secure{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">LMS Secure<i>.</i><small>{{ t('brand.tag') }}</small></a>
+  <div class="right">
+    <span class="lang">
+      <a href="/lang/kk?next={{ request.full_path|urlencode }}" class="{{ 'on' if lang() == 'kk' }}">ҚАЗ</a>
+      <a href="/lang/ru?next={{ request.full_path|urlencode }}" class="{{ 'on' if lang() == 'ru' }}">РУС</a>
+    </span>
+    {% if session.get('stage') == 'ok' %}
+    <span>{{ session.user }} · {{ t('role.' ~ session.role) }}</span>
+    <form method="post" action="/logout"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <button class="linkbtn">{{ t('logout') }}</button></form>
+    {% endif %}
+  </div>
+</header>
+{% if session.get('stage') == 'ok' %}
+<nav class="sub">
+  {% set ep = request.endpoint or '' %}
+  {% if session.role == 'admin' %}
+  <a href="/soc" class="{{ 'on' if ep == 'soc' }}">{{ t('nav.soc') }}</a>
+  <a href="/soc/data" class="{{ 'on' if ep == 'lab.page' }}">{{ t('nav.data') }}</a>
+  <a href="/soc/risks" class="{{ 'on' if ep == 'pages.risks' }}">{{ t('nav.risks') }}</a>
+  <a href="/soc/recs" class="{{ 'on' if ep == 'pages.recs' }}">{{ t('nav.recs') }}</a>
+  {% else %}
+  <a href="/course" class="on">{{ t('nav.course') }}</a>
+  {% endif %}
+</nav>
+{% endif %}
+<main>{% block body %}{% endblock %}</main>
+</body>
+</html>

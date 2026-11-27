@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ t('course.title') }}{% endblock %}
+{% block body %}
+<div class="split">
+  <div>
+    <h1>{{ t('course.title') }}</h1>
+    <p class="note">{{ t('course.note') }}</p>
+    <div class="kpi"><div><b class="{{ 'red' if risk >= 80 }}">{{ num(risk) }}</b><span>{{ t('course.risk') }}</span></div></div>
+  </div>
+  <div>
+    <section id="view_content">
+      <h2>{{ t('course.materials') }}</h2>
+      <ul class="list">
+      {% for res, title in materials %}
+        <li><span>{{ title }}</span>
+          <span class="row">
+            <form method="post" action="/action"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <input type="hidden" name="action" value="view_content"><input type="hidden" name="res" value="{{ res }}">
+              <button class="ghost small">{{ t('course.open') }}</button></form>
+            <form method="post" action="/action"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <input type="hidden" name="action" value="download"><input type="hidden" name="res" value="{{ res }}">
+              <button class="ghost small">{{ t('course.download') }}</button></form>
+          </span></li>
+      {% endfor %}
+      </ul>
+    </section>
+    <div class="cols2">
+      <section id="quiz_answer">
+        <h2>{{ t('course.quiz') }}</h2>
+        {% for qid, text, opts, _ in quiz %}
+        <form method="post" action="/action" style="margin-bottom:16px">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <input type="hidden" name="action" value="quiz_answer"><input type="hidden" name="res" value="{{ qid }}">
+          <input type="hidden" name="qstart" value="{{ qstart }}">
+          <div style="margin-bottom:6px">{{ loop.index }}. {{ text }}</div>
+          <div class="row"><select name="answer" style="flex:1">{% for o in opts %}<option value="{{ loop.index0 }}">{{ o }}</option>{% endfor %}</select>
+          <button class="small">{{ t('course.answer') }}</button></div>
+        </form>
+        {% endfor %}
+      </section>
+      <section id="grade_view">
+        <h2>{{ t('course.grades') }}</h2>
+        <div class="row">
+          <form method="post" action="/action"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <input type="hidden" name="action" value="grade_view"><button class="ghost small">{{ t('course.grade_view') }}</button></form>
+          <form method="post" action="/action"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <input type="hidden" name="action" value="grade_edit"><input type="hidden" name="res" value="grade42">
+            <button class="ghost small">{{ t('course.grade_edit') }}</button></form>
+        </div>
+        <p class="note">{{ t('course.grade_note') }}</p>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

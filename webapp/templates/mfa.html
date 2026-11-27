@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ t('mfa.title') }}{% endblock %}
+{% block body %}
+<div class="split">
+  <div>
+    <h1>{{ t('mfa.title') }}</h1>
+    <div class="kpi"><div><b class="{{ 'red' if risk >= 80 }}">{{ num(risk) }}</b><span>{{ t('mfa.risk') }}</span></div></div>
+  </div>
+  <div class="cols2">
+    <form method="post" action="/mfa" autocomplete="off">
+      {% if reasons %}
+      <h2>{{ t('mfa.why') }}</h2>
+      <ul class="list" style="margin-bottom:22px">{% for r in reasons %}<li>{{ R([r]) }}</li>{% endfor %}</ul>
+      {% endif %}
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label>{{ t('mfa.code') }}</label>
+      <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autofocus class="mono" style="font-size:22px;letter-spacing:6px">
+      <p style="margin-top:18px"><button>{{ t('mfa.btn') }}</button></p>
+    </form>
+    {% if hint %}
+    <div><div class="demo"><h3>{{ t('demo') }}</h3><p style="margin:0 0 8px">{{ t('mfa.hint') }}</p><div class="code">{{ hint }}</div></div></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

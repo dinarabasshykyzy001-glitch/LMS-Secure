@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}{{ t('lab.title') }} — LMS Secure{% endblock %}
+{% block body %}
+<div class="split">
+  <div>
+    <h1>{{ t('lab.title') }}</h1>
+    {% set ds = view.s if view else None %}
+    {% include "_dataset.html" %}
+    <p class="note">{{ t('lab.what_changes') }}</p>
+    <section id="progress" class="{{ '' if running else 'hidden' }}" style="margin-top:20px">
+      <h2>{{ t('lab.progress') }}</h2>
+      <p class="note" id="upl"></p>
+      <ol class="steps" id="steps">{% for s in stages %}<li>{{ s }}</li>{% endfor %}</ol>
+    </section>
+    <div id="error" class="msg hidden" style="margin-top:12px"></div>
+  </div>
+
+  <div>
+    {% if view %}
+    {% set s = view.s %}
+    <section>
+      <h2>{{ t('lab.active_results') }}</h2>
+      <div class="kpi row">
+        <div><b>{{ s.users }}</b><span>{{ t('lab.k.users') }}</span></div>
+        <div><b>{{ '{:,}'.format(s.events or 0).replace(',', ' ') }}</b><span>{{ t('lab.k.events') }}</span></div>
+        <div><b>{{ s.attack_user_days }}</b><span>{{ t('lab.k.att') }}</span></div>
+        <div>{% if view.sim %}<b>{{ view.sim.ok }}/{{ view.sim.n }}</b><span>{{ t('lab.sim') }}{% if view.sim.na %} · {{ view.sim.na }} {{ t('lab.na') }}{% endif %}</span>
+             {% else %}<b>{{ s.days }}</b><span>{{ t('lab.k.days') }}</span>{% endif %}</div>
+      </div>
+      <table>
+        <tr><th>Model</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">ROC-AUC</th><th class="n">FPR</th></tr>
+        {% for m in view.metrics %}
+        <tr class="{{ 'best' if m.Model == 'Ensemble' }}"><td>{{ m.Model }}</td>
+          {% for c in ['Precision', 'Recall', 'F1', 'ROC-AUC', 'FPR'] %}
+          <td class="n">{% if m[c] == m[c] %}{{ num(m[c], 3) }}{% endif %}</td>{% endfor %}</tr>
+        {% endfor %}
+      </table>
+      <p class="note">{{ t('lab.metrics_note') }}</p>
+    </section>
+    <div class="cols2">
+      <section>
+        <h2>{{ t('lab.by_attack') }}</h2>
+        <table><tr><th>{{ t('lab.col.attack') }}</th><th class="n">{{ t('lab.col.ens') }}</th><th class="n">{{ t('lab.col.cases') }}</th></tr>
+          {% for a in view.att %}<tr><td>{{ t('atk.' ~ a.attack_type) }}</td><td class="n">{{ num(a.Ensemble * 100, 0) }} %</td><td class="n">{{ a.n }}</td></tr>{% endfor %}
+        </table>
+        <p class="note">{{ t('lab.report') }}:
+          <a href="/soc/data/file/{{ s.slug }}/REPORT_kk.md">ҚАЗ</a> ·
+          <a href="/soc/data/file/{{ s.slug }}/REPORT_ru.md">РУС</a> ·
+          <a href="/soc/data/file/{{ s.slug }}/metrics.csv">metrics.csv</a></p>
+      </section>
+      <section>
+        <h2>{{ t('lab.charts') }}</h2>
+        {% for c in ['detection_by_attack', 'risk_distribution', 'roc_pr'] %}
+        <img class="chart" style="margin-bottom:12px" alt="{{ c }}" src="/soc/data/file/{{ s.slug }}/{{ c }}_{{ lang() }}.png?v={{ s.created }}">
+        {% endfor %}
+      </section>
+    </div>
+    {% endif %}
+
+    <section>
+      <h2>{{ t('lab.new') }}</h2>
+      <form id="f">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <div class="kinds">
+          {% for k, v in kinds.items() %}
+          <label class="kind"><input type="radio" name="kind" value="{{ k }}" {% if loop.first %}checked{% endif %}><b>{{ v.title }}</b>
+            <small>{{ t('lab.hint.' ~ k) }}</small></label>
+          {% endfor %}
+        </div>
+        <p class="note" style="margin:8px 0 0">{{ t('lab.vle_hint') }}</p>
+        <div class="drop" id="drop">
+          <div class="arrow">↓</div>
+          <b>{{ t('lab.drop') }}</b>
+          <span class="note">{{ t('lab.drop2') }}</span>
+          <input type="file" id="pick" name="files" multiple accept=".csv,.zip" class="hidden">
+        </div>
+        <p class="note" id="files"></p>
+        <div class="row" style="justify-content:space-between;margin-top:14px">
+          <label class="row" style="margin:0">{{ t('lab.users') }}
+            <input name="max_users" type="number" value="800" min="20" max="5000" style="width:110px"></label>
+          <button id="go" type="submit" disabled>{{ t('lab.run') }}</button>
+        </div>
+      </form>
+    </section>
+
+    {% if datasets %}
+    <section>
+      <h2>{{ t('lab.datasets') }}</h2>
+      <table>
+        <tr><th>{{ t('lab.col.ds') }}</th><th>{{ t('lab.col.created') }}</th><th class="n">{{ t('lab.k.users') }}</th>
+            <th class="n">{{ t('lab.k.events') }}</th><th></th></tr>
+        {% for d in datasets %}
+        <tr><td><b>{{ d.name or d.slug }}</b><br><span class="muted mono">{{ d.slug }}</span></td>
+          <td class="mono">{{ (d.created or '')[:16] }}</td><td class="n">{{ d.users }}</td>
+          <td class="n">{{ '{:,}'.format(d.events or 0).replace(',', ' ') }}</td>
+          <td class="n">{% if d.active %}<span class="dec">● {{ t('lab.active_badge') }}</span>{% else %}
+            <form method="post" action="/soc/data/activate/{{ d.slug }}" style="display:inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <button class="small">{{ t('lab.make_active') }}</button></form>
+            {% if d.slug != 'synthetic' %}
+            <form method="post" action="/soc/data/delete/{{ d.slug }}" style="display:inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <button class="ghost small">{{ t('lab.delete') }}</button></form>{% endif %}
+          {% endif %}</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+    {% endif %}
+  </div>
+</div>
+<script type="application/json" id="i18n">{{ js_i18n|tojson }}</script>
+<script type="application/json" id="state">{{ {"running": running}|tojson }}</script>
+<script src="{{ url_for('static', filename='data_lab.js') }}"></script>
+{% endblock %}

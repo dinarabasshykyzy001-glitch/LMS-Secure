@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ t('recs.title') }} — LMS Secure{% endblock %}
+{% block body %}
+<div class="split">
+  <div>
+    <h1>{{ t('recs.title') }}</h1>
+    {% include "_dataset.html" %}
+    <p class="note">{{ t('recs.lead') }}</p>
+  </div>
+  <div>
+    {% if not items %}<div class="msg">{{ t('soc.no_model') }}</div>{% endif %}
+    {% for p in [1, 2, 3] %}
+    <section>
+      <h2>{{ t('recs.priority') }} {{ p }}</h2>
+      <table>
+        <tr><th style="width:22%">{{ t('recs.col.step') }}</th><th>{{ t('recs.col.what') }}</th><th style="width:34%">{{ t('recs.col.why') }}</th>
+            <th class="n">{{ t('recs.col.cost') }}</th></tr>
+        {% for r in items if r.prio == p %}
+        {% set x = r[lg] %}
+        <tr><td><b>{{ x[0] }}</b></td><td>{{ x[1] }}</td><td class="muted">{{ x[2] }}</td>
+          <td class="n mono">{{ '●' * r.cost }}{{ '○' * (3 - r.cost) }}</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

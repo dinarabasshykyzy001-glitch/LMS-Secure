@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ t('risk.title') }} — LMS Secure{% endblock %}
+{% block body %}
+<div class="split">
+  <div>
+    <h1>{{ t('risk.title') }}</h1>
+    {% include "_dataset.html" %}
+    <p class="note">{{ t('risk.lead') }}</p>
+    {% if s %}
+    <div class="kpi" style="margin-top:20px">
+      <div><b>{{ num(s.R0, 0) }}</b><span>{{ t('risk.total') }} · {{ t('risk.before')|lower }}</span></div>
+      <div><b class="red">{{ num(s.R1, 1) }}</b><span>{{ t('risk.total') }} · {{ t('risk.after')|lower }}</span></div>
+      <div><b>−{{ num(s.reduction * 100, 0) }} %</b><span>{{ t('risk.reduction') }}</span></div>
+      <div><b>{{ s.high0 }} → {{ s.high1 }}</b><span>{{ t('risk.level.3') }} + {{ t('risk.level.4') }}</span></div>
+    </div>
+    {% endif %}
+  </div>
+  <div>
+    {% if not s %}<div class="msg">{{ t('soc.no_model') }}</div>{% else %}
+    <section>
+      <h2>{{ t('risk.ch.threats') }}</h2>
+      <div class="legend"><span><i class="sw before"></i>{{ t('risk.before') }}</span><span><i class="sw after"></i>{{ t('risk.after') }}</span>
+        <span class="muted">{{ t('risk.axis.R') }} (0–25)</span></div>
+      <div class="hbars">
+        {% for r in reg %}
+        <div class="hb">
+          <div class="lbl"><span class="mono">{{ r.id }}</span> {{ r['threat_' ~ lg] }}</div>
+          <div class="track">
+            <div class="ticks"><i style="left:{{ 4.5/25*100 }}%"></i><i style="left:{{ 9.5/25*100 }}%"></i><i style="left:{{ 16.5/25*100 }}%"></i></div>
+            <div class="bar before" style="width:{{ r.R0/25*100 }}%" title="{{ t('risk.before') }}: {{ r.R0 }}"><em>{{ r.R0 }}</em></div>
+            <div class="bar after" style="width:{{ r.R1/25*100 }}%" title="{{ t('risk.after') }}: {{ num(r.R1) }}"><em>{{ num(r.R1) }}</em></div>
+          </div>
+        </div>
+        {% endfor %}
+        <div class="hb axis"><div></div><div class="track scale">
+          <span style="left:0">0</span><span style="left:{{ 4.5/25*100 }}%">4,5</span><span style="left:{{ 9.5/25*100 }}%">9,5</span>
+          <span style="left:{{ 16.5/25*100 }}%">16,5</span><span style="left:100%">25</span></div></div>
+      </div>
+      <p class="note">{{ t('risk.thresholds') }}</p>
+    </section>
+    <section>
+      <h2>{{ t('risk.ch.levels') }}</h2>
+      <div class="vbars">
+        {% for l in levels %}
+        <div class="vb">
+          <div class="pair">
+            <div class="col before" style="height:{{ l.b/lmax*100 }}%"><em>{{ l.b }}</em></div>
+            <div class="col after" style="height:{{ l.a/lmax*100 }}%"><em>{{ l.a }}</em></div>
+          </div>
+          <div class="cap"><span class="lvl l{{ l.k }}">{{ t('risk.level.' ~ l.k) }}</span></div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    <section>
+      <h2>{{ t('risk.register') }}</h2>
+      <table>
+        <tr><th>ID</th><th>{{ t('risk.col.threat') }}</th><th class="n">{{ t('risk.col.L') }}</th><th class="n">{{ t('risk.col.I') }}</th>
+            <th class="n">{{ t('risk.col.R0') }}</th><th>{{ t('risk.col.ctrl') }}</th><th class="n">{{ t('risk.col.eff') }}</th>
+            <th class="n">{{ t('risk.col.R1') }}</th></tr>
+        {% for r in reg %}
+        <tr><td class="mono">{{ r.id }}</td>
+          <td>{{ r['threat_' ~ lg] }}<br><span class="muted">{{ r['asset_' ~ lg] }}</span></td>
+          <td class="n">{{ r.L }}</td><td class="n">{{ r.I }}</td>
+          <td class="n"><span class="lvl l{{ r.level0 }}">{{ r.R0 }}</span></td>
+          <td>{{ r['control_' ~ lg] }}<br><span class="muted">{{ t('src.' ~ r.source) }}</span></td>
+          <td class="n">{{ num(r.efficiency * 100, 0) }} %</td>
+          <td class="n"><span class="lvl l{{ r.level1 }}">{{ num(r.R1, 1) }}</span></td></tr>
+        {% endfor %}
+      </table>
+      <p class="note" style="margin-top:14px">{{ t('risk.method') }}</p>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

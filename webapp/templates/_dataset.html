@@ -1,0 +1,8 @@
+{% if ds %}
+<div class="dsbox">
+  <span class="muted">{{ t('ds.active') }}</span>
+  <b>{{ ds.name or ds.slug }}</b>
+  <span class="muted">{{ ds.users }} {{ t('lab.k.users') }} · {{ '{:,}'.format(ds.events or 0).replace(',', ' ') }} {{ t('lab.k.events') }}{% if ds.created %} · {{ ds.created[:16] }}{% endif %}</span>
+  <a href="/soc/data">{{ t('ds.change') }} →</a>
+</div>
+{% endif %}

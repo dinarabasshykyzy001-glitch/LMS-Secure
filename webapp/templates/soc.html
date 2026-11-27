@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Security Operations Center — LMS Secure{% endblock %}
+{% block body %}
+<div class="split">
+  <div>
+    <h1>Security<br>Operations<br>Center</h1>
+    {% include "_dataset.html" %}
+    <div class="kpi" style="margin-top:22px">
+      <div><b>{{ kpi.users }}</b><span>{{ t('soc.kpi.users') }}</span></div>
+      <div><b class="{{ 'red' if kpi.inc }}">{{ kpi.inc }}</b><span>{{ t('soc.kpi.inc') }}</span></div>
+      <div><b>{{ kpi.locked }}</b><span>{{ t('soc.kpi.locked') }}</span></div>
+      <div><b>{{ kpi.avg }}</b><span>{{ t('soc.kpi.avg') }}</span></div>
+    </div>
+  </div>
+  <div>
+    {% if not model_ok %}<div class="msg">{{ t('soc.no_model') }}</div>{% endif %}
+    <section>
+      <h2>{{ t('soc.users') }}</h2>
+      <table>
+        <tr><th>{{ t('soc.col.login') }}</th><th>{{ t('soc.col.role') }}</th><th class="n">{{ t('risk') }}</th>
+            <th>{{ t('soc.col.dev') }}</th><th>{{ t('soc.col.state') }}</th></tr>
+        {% for u in users %}
+        <tr><td class="mono">{{ u.username }}</td><td>{{ t('role.' ~ u.role) }}</td>
+          <td class="n risk {{ rc(u.risk) }}">{{ num(u.risk) }}</td>
+          <td>{{ R(u.reasons) or t('dash') }}</td>
+          <td>{% if u.locked %}{{ t('soc.locked_until', t=u.locked_until[11:16]) }}
+            <form method="post" action="/soc/unlock/{{ u.username }}" style="display:inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <button class="ghost small">{{ t('soc.unlock') }}</button></form>
+            {% else %}{{ t('soc.active') }}{% endif %}</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+    <section>
+      <h2>{{ t('soc.inc') }}</h2>
+      {% if incidents %}
+      <table>
+        <tr><th>{{ t('soc.col.time') }}</th><th>{{ t('soc.col.user') }}</th><th class="n">{{ t('risk') }}</th>
+            <th>{{ t('soc.col.dec') }}</th><th>{{ t('soc.col.why') }}</th><th>{{ t('soc.col.ipdev') }}</th></tr>
+        {% for i in incidents %}
+        <tr><td class="mono">{{ i.ts[11:19] }}</td><td class="mono">{{ i.username }}</td>
+          <td class="n risk {{ rc(i.risk) }}">{{ num(i.risk) }}</td>
+          <td class="dec">{{ t('dec.' ~ i.decision) }}</td><td>{{ R(i.reasons) }}</td>
+          <td class="mono">{{ i.ip }}<br><span class="muted">{{ i.device }}</span></td></tr>
+        {% endfor %}
+      </table>
+      {% else %}<p class="note">{{ t('soc.no_inc') }}</p>{% endif %}
+    </section>
+    <section>
+      <h2>{{ t('soc.events') }}</h2>
+      <table>
+        <tr><th>{{ t('soc.col.time') }}</th><th>{{ t('soc.col.user') }}</th><th>{{ t('soc.col.action') }}</th>
+            <th>{{ t('soc.col.ip') }}</th><th>{{ t('soc.col.device') }}</th></tr>
+        {% for e in events %}<tr><td class="mono">{{ e.ts[11:19] }}</td><td class="mono">{{ e.username }}</td>
+          <td>{{ t('act.' ~ e.action) }}</td><td class="mono">{{ e.ip }}</td><td class="mono muted">{{ e.device }}</td></tr>{% endfor %}
+      </table>
+    </section>
+  </div>
+</div>
+{% endblock %}
