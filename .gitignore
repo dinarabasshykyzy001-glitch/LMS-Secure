@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.joblib
+webapp/lms.db
+webapp/certs/
+data/oulad/
+data/ednet/
+data/assistments/
+data/ednet_kt4/

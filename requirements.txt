@@ -1,0 +1,8 @@
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+matplotlib>=3.8
+joblib>=1.4
+flask>=3.0
+cryptography>=46.0   # ML-KEM и ML-DSA (FIPS 203/204)
+pytest>=8.0
