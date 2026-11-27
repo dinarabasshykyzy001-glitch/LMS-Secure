@@ -2,6 +2,7 @@
 
     python run_protocol_b.py                       # синтетический журнал
     python run_protocol_b.py --assist data/assistments
+    python run_protocol_b.py --oulad data/oulad
 """
 import argparse
 import json
@@ -22,6 +23,9 @@ def load(kind, seed, folder):
     if kind == "synthetic":
         ev, _ = generator.generate(seed=seed)
         return ev, pd.Timestamp(config.START_DATE) + pd.Timedelta(days=config.TRAIN_DAYS)
+    if kind == "oulad":
+        df = adapters.load_oulad(Path(folder))             # выборка 800 студентов фиксирована (seed 42)
+        return generator.inject_attacks(df, seed=seed)
     df = adapters.load_assistments(Path(folder))          # выборка 800 студентов фиксирована (seed 42)
     return generator.inject_attacks(df, seed=seed)
 
@@ -51,14 +55,15 @@ def evaluate(ev, te, seed, with_ci):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--assist", default=None, help="папка с CSV ASSISTments")
+    ap.add_argument("--oulad", default=None, help="папка с CSV OULAD (studentVle.csv, vle.csv)")
     ap.add_argument("--out", default="results/protocol_b")
     a = ap.parse_args()
-    kind = "assist" if a.assist else "synthetic"
+    kind = "assist" if a.assist else ("oulad" if a.oulad else "synthetic")
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     res = {}
     t0 = time.time()
     for s in SEEDS:
-        ev, te = load(kind, s, a.assist)
+        ev, te = load(kind, s, a.assist or a.oulad)
         m, extra, (det, base) = evaluate(ev, te, s, with_ci=(s == 42))
         res[s] = {"metrics": m, **extra}
         if s == 42 and kind == "synthetic":

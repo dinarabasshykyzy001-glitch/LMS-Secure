@@ -17,6 +17,7 @@ python run_all.py        # барлық эксперимент, нәтиже res
 python run_kt4.py data/ednet_kt4   # нақты EdNet KT4, тарих әр пайдаланушы бойынша бөлінеді
 python run_protocol_b.py                              # 7а-кесте, синтетикалық журнал
 python run_protocol_b.py --assist data/assistments    # 7а-кесте, ASSISTments
+python run_protocol_b.py --oulad data/oulad              # 7а-кесте, OULAD
 python attack_sim.py     # прототиптегі шабуыл сценарийлері (9-кесте)
 pytest tests             # автоматтандырылған тесттер
 ```

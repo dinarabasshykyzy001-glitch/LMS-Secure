@@ -1,0 +1,522 @@
+{
+ "42": {
+  "metrics": {
+   "Ensemble A": {
+    "recall": 0.9923076923076923,
+    "fpr": 0.024390243902439025,
+    "f1": 0.9809885931558935,
+    "tp": 129,
+    "fp": 4,
+    "fn": 1,
+    "tn": 160,
+    "ci": {
+     "recall": [
+      0.9756047580967613,
+      1.0
+     ],
+     "fpr": [
+      0.005776287588491264,
+      0.04274193548387096
+     ],
+     "f1": [
+      0.9629560530679934,
+      0.9962271217581796
+     ]
+    }
+   },
+   "Ensemble B": {
+    "recall": 0.8846153846153846,
+    "fpr": 0.018292682926829267,
+    "f1": 0.9274193548387096,
+    "tp": 115,
+    "fp": 3,
+    "fn": 15,
+    "tn": 161,
+    "ci": {
+     "recall": [
+      0.8167907124681935,
+      0.944892655019685
+     ],
+     "fpr": [
+      0.0,
+      0.03913256606990623
+     ],
+     "f1": [
+      0.886055198173895,
+      0.9629779577147998
+     ]
+    }
+   },
+   "LOF B": {
+    "recall": 0.9846153846153847,
+    "fpr": 0.012195121951219513,
+    "f1": 0.9846153846153847,
+    "tp": 128,
+    "fp": 2,
+    "fn": 2,
+    "tn": 162,
+    "ci": {
+     "recall": [
+      0.9596719703574542,
+      1.0
+     ],
+     "fpr": [
+      0.0,
+      0.026845637583892617
+     ],
+     "f1": [
+      0.9679935483870967,
+      0.996415770609319
+     ]
+    }
+   },
+   "E1": {
+    "recall": 0.36923076923076925,
+    "fpr": 0.0,
+    "f1": 0.5393258426966292,
+    "tp": 48,
+    "fp": 0,
+    "fn": 82,
+    "tn": 164,
+    "ci": {
+     "recall": [
+      0.28673844537815124,
+      0.4697066822066822
+     ],
+     "fpr": [
+      0.0,
+      0.0
+     ],
+     "f1": [
+      0.4456825396825397,
+      0.639184248381683
+     ]
+    }
+   },
+   "E2": {
+    "recall": 0.7538461538461538,
+    "fpr": 0.0,
+    "f1": 0.8596491228070176,
+    "tp": 98,
+    "fp": 0,
+    "fn": 32,
+    "tn": 164,
+    "ci": {
+     "recall": [
+      0.6714800627375279,
+      0.8456164126234436
+     ],
+     "fpr": [
+      0.0,
+      0.0
+     ],
+     "f1": [
+      0.8034556184876129,
+      0.9163511960064878
+     ]
+    }
+   },
+   "RF GroupKFold": {
+    "recall": 0.9923076923076923,
+    "fpr": 0.0,
+    "f1": 0.9961389961389961,
+    "tp": 129,
+    "fp": 0,
+    "fn": 1,
+    "tn": 164
+   },
+   "RF time": {
+    "recall": 1.0,
+    "fpr": 0.0,
+    "f1": 1.0,
+    "tp": 58,
+    "fp": 0,
+    "fn": 0,
+    "tn": 21
+   }
+  },
+  "test_days": 294,
+  "attacks": 130,
+  "attack_users": 99,
+  "normal_test_users": 22,
+  "cal_start": "2026-09-23",
+  "by_attack_B": {
+   "mean": {
+    "account_takeover": 1.0,
+    "bot_scraping": 1.0,
+    "credential_sharing": 1.0,
+    "credential_stuffing": 1.0,
+    "exam_cheating": 1.0,
+    "privilege_abuse": 0.062
+   },
+   "size": {
+    "account_takeover": 19,
+    "bot_scraping": 19,
+    "credential_sharing": 17,
+    "credential_stuffing": 42,
+    "exam_cheating": 17,
+    "privilege_abuse": 16
+   }
+  }
+ },
+ "1": {
+  "metrics": {
+   "Ensemble A": {
+    "recall": 0.9923076923076923,
+    "fpr": 0.01818181818181818,
+    "f1": 0.9847328244274809,
+    "tp": 129,
+    "fp": 3,
+    "fn": 1,
+    "tn": 162
+   },
+   "Ensemble B": {
+    "recall": 0.9923076923076923,
+    "fpr": 0.024242424242424242,
+    "f1": 0.9809885931558935,
+    "tp": 129,
+    "fp": 4,
+    "fn": 1,
+    "tn": 161
+   },
+   "LOF B": {
+    "recall": 1.0,
+    "fpr": 0.012121212121212121,
+    "f1": 0.9923664122137404,
+    "tp": 130,
+    "fp": 2,
+    "fn": 0,
+    "tn": 163
+   },
+   "E1": {
+    "recall": 0.33076923076923076,
+    "fpr": 0.0,
+    "f1": 0.49710982658959535,
+    "tp": 43,
+    "fp": 0,
+    "fn": 87,
+    "tn": 165
+   },
+   "E2": {
+    "recall": 0.7230769230769231,
+    "fpr": 0.0,
+    "f1": 0.8392857142857143,
+    "tp": 94,
+    "fp": 0,
+    "fn": 36,
+    "tn": 165
+   },
+   "RF GroupKFold": {
+    "recall": 1.0,
+    "fpr": 0.0,
+    "f1": 1.0,
+    "tp": 130,
+    "fp": 0,
+    "fn": 0,
+    "tn": 165
+   },
+   "RF time": {
+    "recall": 1.0,
+    "fpr": 0.0,
+    "f1": 1.0,
+    "tp": 48,
+    "fp": 0,
+    "fn": 0,
+    "tn": 21
+   }
+  },
+  "test_days": 295,
+  "attacks": 130,
+  "attack_users": 98,
+  "normal_test_users": 22,
+  "cal_start": "2026-09-23",
+  "by_attack_B": {
+   "mean": {
+    "account_takeover": 1.0,
+    "bot_scraping": 1.0,
+    "credential_sharing": 1.0,
+    "credential_stuffing": 1.0,
+    "exam_cheating": 1.0,
+    "privilege_abuse": 0.944
+   },
+   "size": {
+    "account_takeover": 21,
+    "bot_scraping": 18,
+    "credential_sharing": 18,
+    "credential_stuffing": 37,
+    "exam_cheating": 18,
+    "privilege_abuse": 18
+   }
+  }
+ },
+ "2": {
+  "metrics": {
+   "Ensemble A": {
+    "recall": 1.0,
+    "fpr": 0.018404907975460124,
+    "f1": 0.9894736842105263,
+    "tp": 141,
+    "fp": 3,
+    "fn": 0,
+    "tn": 160
+   },
+   "Ensemble B": {
+    "recall": 0.9929078014184397,
+    "fpr": 0.012269938650306749,
+    "f1": 0.9893992932862191,
+    "tp": 140,
+    "fp": 2,
+    "fn": 1,
+    "tn": 161
+   },
+   "LOF B": {
+    "recall": 1.0,
+    "fpr": 0.012269938650306749,
+    "f1": 0.9929577464788732,
+    "tp": 141,
+    "fp": 2,
+    "fn": 0,
+    "tn": 161
+   },
+   "E1": {
+    "recall": 0.4326241134751773,
+    "fpr": 0.0,
+    "f1": 0.6039603960396039,
+    "tp": 61,
+    "fp": 0,
+    "fn": 80,
+    "tn": 163
+   },
+   "E2": {
+    "recall": 0.7588652482269503,
+    "fpr": 0.0,
+    "f1": 0.8629032258064516,
+    "tp": 107,
+    "fp": 0,
+    "fn": 34,
+    "tn": 163
+   },
+   "RF GroupKFold": {
+    "recall": 1.0,
+    "fpr": 0.0,
+    "f1": 1.0,
+    "tp": 141,
+    "fp": 0,
+    "fn": 0,
+    "tn": 163
+   },
+   "RF time": {
+    "recall": 1.0,
+    "fpr": 0.0,
+    "f1": 1.0,
+    "tp": 80,
+    "fp": 0,
+    "fn": 0,
+    "tn": 20
+   }
+  },
+  "test_days": 304,
+  "attacks": 141,
+  "attack_users": 112,
+  "normal_test_users": 22,
+  "cal_start": "2026-09-23",
+  "by_attack_B": {
+   "mean": {
+    "account_takeover": 1.0,
+    "bot_scraping": 1.0,
+    "credential_sharing": 1.0,
+    "credential_stuffing": 1.0,
+    "exam_cheating": 1.0,
+    "privilege_abuse": 0.938
+   },
+   "size": {
+    "account_takeover": 19,
+    "bot_scraping": 21,
+    "credential_sharing": 19,
+    "credential_stuffing": 48,
+    "exam_cheating": 18,
+    "privilege_abuse": 16
+   }
+  }
+ },
+ "3": {
+  "metrics": {
+   "Ensemble A": {
+    "recall": 0.9788732394366197,
+    "fpr": 0.024390243902439025,
+    "f1": 0.9754385964912281,
+    "tp": 139,
+    "fp": 4,
+    "fn": 3,
+    "tn": 160
+   },
+   "Ensemble B": {
+    "recall": 0.9788732394366197,
+    "fpr": 0.018292682926829267,
+    "f1": 0.9788732394366197,
+    "tp": 139,
+    "fp": 3,
+    "fn": 3,
+    "tn": 161
+   },
+   "LOF B": {
+    "recall": 0.9929577464788732,
+    "fpr": 0.012195121951219513,
+    "f1": 0.9894736842105263,
+    "tp": 141,
+    "fp": 2,
+    "fn": 1,
+    "tn": 162
+   },
+   "E1": {
+    "recall": 0.4084507042253521,
+    "fpr": 0.0,
+    "f1": 0.58,
+    "tp": 58,
+    "fp": 0,
+    "fn": 84,
+    "tn": 164
+   },
+   "E2": {
+    "recall": 0.7746478873239436,
+    "fpr": 0.0,
+    "f1": 0.873015873015873,
+    "tp": 110,
+    "fp": 0,
+    "fn": 32,
+    "tn": 164
+   },
+   "RF GroupKFold": {
+    "recall": 1.0,
+    "fpr": 0.0,
+    "f1": 1.0,
+    "tp": 142,
+    "fp": 0,
+    "fn": 0,
+    "tn": 164
+   },
+   "RF time": {
+    "recall": 1.0,
+    "fpr": 0.0,
+    "f1": 1.0,
+    "tp": 100,
+    "fp": 0,
+    "fn": 0,
+    "tn": 21
+   }
+  },
+  "test_days": 306,
+  "attacks": 142,
+  "attack_users": 107,
+  "normal_test_users": 21,
+  "cal_start": "2026-09-23",
+  "by_attack_B": {
+   "mean": {
+    "account_takeover": 1.0,
+    "bot_scraping": 1.0,
+    "credential_sharing": 1.0,
+    "credential_stuffing": 1.0,
+    "exam_cheating": 1.0,
+    "privilege_abuse": 0.8
+   },
+   "size": {
+    "account_takeover": 21,
+    "bot_scraping": 22,
+    "credential_sharing": 18,
+    "credential_stuffing": 47,
+    "exam_cheating": 19,
+    "privilege_abuse": 15
+   }
+  }
+ },
+ "4": {
+  "metrics": {
+   "Ensemble A": {
+    "recall": 0.9859154929577465,
+    "fpr": 0.024390243902439025,
+    "f1": 0.9790209790209791,
+    "tp": 140,
+    "fp": 4,
+    "fn": 2,
+    "tn": 160
+   },
+   "Ensemble B": {
+    "recall": 0.9859154929577465,
+    "fpr": 0.018292682926829267,
+    "f1": 0.9824561403508771,
+    "tp": 140,
+    "fp": 3,
+    "fn": 2,
+    "tn": 161
+   },
+   "LOF B": {
+    "recall": 0.9929577464788732,
+    "fpr": 0.012195121951219513,
+    "f1": 0.9894736842105263,
+    "tp": 141,
+    "fp": 2,
+    "fn": 1,
+    "tn": 162
+   },
+   "E1": {
+    "recall": 0.36619718309859156,
+    "fpr": 0.0,
+    "f1": 0.5360824742268041,
+    "tp": 52,
+    "fp": 0,
+    "fn": 90,
+    "tn": 164
+   },
+   "E2": {
+    "recall": 0.7394366197183099,
+    "fpr": 0.0,
+    "f1": 0.8502024291497976,
+    "tp": 105,
+    "fp": 0,
+    "fn": 37,
+    "tn": 164
+   },
+   "RF GroupKFold": {
+    "recall": 1.0,
+    "fpr": 0.0,
+    "f1": 1.0,
+    "tp": 142,
+    "fp": 0,
+    "fn": 0,
+    "tn": 164
+   },
+   "RF time": {
+    "recall": 1.0,
+    "fpr": 0.0,
+    "f1": 1.0,
+    "tp": 87,
+    "fp": 0,
+    "fn": 0,
+    "tn": 21
+   }
+  },
+  "test_days": 306,
+  "attacks": 142,
+  "attack_users": 108,
+  "normal_test_users": 22,
+  "cal_start": "2026-09-23",
+  "by_attack_B": {
+   "mean": {
+    "account_takeover": 1.0,
+    "bot_scraping": 1.0,
+    "credential_sharing": 1.0,
+    "credential_stuffing": 1.0,
+    "exam_cheating": 1.0,
+    "privilege_abuse": 0.882
+   },
+   "size": {
+    "account_takeover": 19,
+    "bot_scraping": 20,
+    "credential_sharing": 19,
+    "credential_stuffing": 46,
+    "exam_cheating": 21,
+    "privilege_abuse": 17
+   }
+  }
+ }
+}
